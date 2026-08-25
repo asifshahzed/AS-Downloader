@@ -32,61 +32,67 @@ class NavBar(QWidget):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setObjectName("SidebarNavBar")
-        self.setFixedWidth(240)
+        self.setObjectName("NavSidebar")
         self._buttons = []
-        self._setup_ui()
 
-    def _setup_ui(self):
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(12, 16, 12, 16)
-        layout.setSpacing(6)
+        layout.setContentsMargins(8, 14, 8, 14)
+        layout.setSpacing(4)
 
-        # App Logo & Branding Header
-        header_layout = QHBoxLayout()
-        header_layout.setContentsMargins(8, 0, 8, 12)
-        header_layout.setSpacing(10)
+        # Brand Header Section
+        brand_container = QWidget()
+        brand_container.setObjectName("BrandBox")
+        brand_layout = QHBoxLayout(brand_container)
+        brand_layout.setContentsMargins(4, 4, 4, 12)
+        brand_layout.setSpacing(10)
 
+        # Icon Logo Square using Logo 2
         logo_label = QLabel()
-        logo_path = Path(__file__).resolve().parent.parent.parent / "resources" / "as_downloader_app_icon.png"
+        logo_label.setObjectName("BrandLogo")
+        logo_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        logo_path = Path(__file__).resolve().parent.parent / "resources" / "as_downloader_header_logo.png"
+        if not logo_path.exists():
+            logo_path = Path(__file__).resolve().parent.parent.parent / "resources" / "as_downloader_header_logo.png"
+
         if logo_path.exists():
-            logo_pix = QPixmap(str(logo_path)).scaled(
-                32, 32, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation
-            )
-            logo_label.setPixmap(logo_pix)
-        else:
-            logo_label.setText("⚡")
-            logo_label.setStyleSheet("font-size: 24px;")
+            pix = QPixmap(str(logo_path))
+            if not pix.isNull():
+                logo_label.setPixmap(
+                    pix.scaled(
+                        38, 38,
+                        Qt.AspectRatioMode.KeepAspectRatio,
+                        Qt.TransformationMode.SmoothTransformation,
+                    )
+                )
 
-        header_layout.addWidget(logo_label)
+        brand_layout.addWidget(logo_label)
 
-        title_layout = QVBoxLayout()
-        title_layout.setSpacing(0)
+        # Title & Badge Stack
+        text_layout = QVBoxLayout()
+        text_layout.setSpacing(2)
 
-        brand_title = QLabel("AS DOWNLOADER")
-        brand_title.setObjectName("SidebarBrandTitle")
+        title_label = QLabel("AS Downloader")
+        title_label.setObjectName("BrandTitle")
+        text_layout.addWidget(title_label)
 
-        brand_sub = QLabel("Pro Media Downloader")
-        brand_sub.setObjectName("SidebarBrandSub")
+        badge_label = QLabel("STUDIO PRO")
+        badge_label.setObjectName("BrandBadge")
+        badge_label.setFixedHeight(16)
+        text_layout.addWidget(badge_label, alignment=Qt.AlignmentFlag.AlignLeft)
 
-        title_layout.addWidget(brand_title)
-        title_layout.addWidget(brand_sub)
+        brand_layout.addLayout(text_layout)
+        brand_layout.addStretch()
 
-        header_layout.addLayout(title_layout, stretch=1)
-        layout.addLayout(header_layout)
+        layout.addWidget(brand_container)
 
-        # Navigation Category Separator
-        nav_sep = QLabel("NAVIGATION")
-        nav_sep.setObjectName("SidebarNavHeader")
-        layout.addWidget(nav_sep)
-
-        # Navigation Button Group
+        # Navigation Buttons Group
         self.btn_group = QButtonGroup(self)
         self.btn_group.setExclusive(True)
 
-        for index, (text, icon_symbol) in enumerate(self.NAV_ITEMS):
-            btn = QPushButton(f"{icon_symbol}  {text}")
-            btn.setObjectName("SidebarNavButton")
+        for index, (name, icon) in enumerate(self.NAV_ITEMS):
+            btn = QPushButton(f"  {icon}   {name}")
+            btn.setProperty("class", "NavBtn")
             btn.setCheckable(True)
             btn.setCursor(Qt.CursorShape.PointingHandCursor)
             if index == 0:
@@ -162,4 +168,3 @@ class NavBar(QWidget):
             for idx, (name, icon) in enumerate(self.NAV_ITEMS):
                 self._buttons[idx].setText(f"  {icon}   {name}")
                 self._buttons[idx].setStyleSheet("font-size: 13px; padding: 10px 14px;")
-

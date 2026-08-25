@@ -172,7 +172,7 @@ class MainWindow(QMainWindow):
         # Status Bar
         self.status_bar = QStatusBar()
         self.setStatusBar(self.status_bar)
-        self.status_bar.showMessage("Engine Ready")
+        self.status_bar.showMessage(f"AS Downloader v{APP_VERSION}")
 
     def _wire_signals(self):
         # Nav Page Change
