@@ -90,13 +90,15 @@ QPushButton.NavBtn:checked, QPushButton.NavBtn.active {
 }
 
 #EngineStatusTitle {
-    font-weight: 700;
-    font-size: 12px;
-    color: #f5f5f5;
+    font-weight: 800;
+    font-size: 13px;
+    color: #f07044;
+    letter-spacing: 0.5px;
 }
 
 #EngineStatusSub {
     font-size: 11px;
+    font-weight: 500;
     color: #8c827c;
 }
 

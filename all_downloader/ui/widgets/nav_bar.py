@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (
     QButtonGroup,
     QFrame,
 )
+from all_downloader.app.constants import APP_VERSION
 
 
 class NavBar(QWidget):
@@ -31,67 +32,61 @@ class NavBar(QWidget):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setObjectName("NavSidebar")
+        self.setObjectName("SidebarNavBar")
+        self.setFixedWidth(240)
         self._buttons = []
+        self._setup_ui()
 
+    def _setup_ui(self):
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(8, 14, 8, 14)
-        layout.setSpacing(4)
+        layout.setContentsMargins(12, 16, 12, 16)
+        layout.setSpacing(6)
 
-        # Brand Header Section
-        brand_container = QWidget()
-        brand_container.setObjectName("BrandBox")
-        brand_layout = QHBoxLayout(brand_container)
-        brand_layout.setContentsMargins(4, 4, 4, 12)
-        brand_layout.setSpacing(10)
+        # App Logo & Branding Header
+        header_layout = QHBoxLayout()
+        header_layout.setContentsMargins(8, 0, 8, 12)
+        header_layout.setSpacing(10)
 
-        # Icon Logo Square using Logo 2
         logo_label = QLabel()
-        logo_label.setObjectName("BrandLogo")
-        logo_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
-
-        logo_path = Path(__file__).resolve().parent.parent / "resources" / "as_downloader_header_logo.png"
-        if not logo_path.exists():
-            logo_path = Path(__file__).resolve().parent.parent.parent / "resources" / "as_downloader_header_logo.png"
-
+        logo_path = Path(__file__).resolve().parent.parent.parent / "resources" / "as_downloader_app_icon.png"
         if logo_path.exists():
-            pix = QPixmap(str(logo_path))
-            if not pix.isNull():
-                logo_label.setPixmap(
-                    pix.scaled(
-                        38, 38,
-                        Qt.AspectRatioMode.KeepAspectRatio,
-                        Qt.TransformationMode.SmoothTransformation,
-                    )
-                )
+            logo_pix = QPixmap(str(logo_path)).scaled(
+                32, 32, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation
+            )
+            logo_label.setPixmap(logo_pix)
+        else:
+            logo_label.setText("⚡")
+            logo_label.setStyleSheet("font-size: 24px;")
 
-        brand_layout.addWidget(logo_label)
+        header_layout.addWidget(logo_label)
 
-        # Title & Badge Stack
-        text_layout = QVBoxLayout()
-        text_layout.setSpacing(2)
+        title_layout = QVBoxLayout()
+        title_layout.setSpacing(0)
 
-        title_label = QLabel("AS Downloader")
-        title_label.setObjectName("BrandTitle")
-        text_layout.addWidget(title_label)
+        brand_title = QLabel("AS DOWNLOADER")
+        brand_title.setObjectName("SidebarBrandTitle")
 
-        badge_label = QLabel("STUDIO PRO")
-        badge_label.setObjectName("BrandBadge")
-        badge_label.setFixedHeight(16)
-        text_layout.addWidget(badge_label, alignment=Qt.AlignmentFlag.AlignLeft)
+        brand_sub = QLabel("Pro Media Downloader")
+        brand_sub.setObjectName("SidebarBrandSub")
 
-        brand_layout.addLayout(text_layout)
-        brand_layout.addStretch()
+        title_layout.addWidget(brand_title)
+        title_layout.addWidget(brand_sub)
 
-        layout.addWidget(brand_container)
+        header_layout.addLayout(title_layout, stretch=1)
+        layout.addLayout(header_layout)
 
-        # Navigation Buttons Group
+        # Navigation Category Separator
+        nav_sep = QLabel("NAVIGATION")
+        nav_sep.setObjectName("SidebarNavHeader")
+        layout.addWidget(nav_sep)
+
+        # Navigation Button Group
         self.btn_group = QButtonGroup(self)
         self.btn_group.setExclusive(True)
 
-        for index, (name, icon) in enumerate(self.NAV_ITEMS):
-            btn = QPushButton(f"  {icon}   {name}")
-            btn.setProperty("class", "NavBtn")
+        for index, (text, icon_symbol) in enumerate(self.NAV_ITEMS):
+            btn = QPushButton(f"{icon_symbol}  {text}")
+            btn.setObjectName("SidebarNavButton")
             btn.setCheckable(True)
             btn.setCursor(Qt.CursorShape.PointingHandCursor)
             if index == 0:
@@ -103,7 +98,7 @@ class NavBar(QWidget):
 
         layout.addStretch()
 
-        # Engine Active Status Card at Bottom
+        # App Version Status Card at Bottom
         status_card = QFrame()
         status_card.setObjectName("SidebarEngineCard")
         status_layout = QHBoxLayout(status_card)
@@ -117,7 +112,7 @@ class NavBar(QWidget):
         info_layout = QVBoxLayout()
         info_layout.setSpacing(1)
 
-        eng_title = QLabel("Engine Active")
+        eng_title = QLabel(f"v{APP_VERSION}")
         eng_title.setObjectName("EngineStatusTitle")
         info_layout.addWidget(eng_title)
 

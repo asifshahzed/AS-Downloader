@@ -62,9 +62,7 @@ def main():
     window.show()
 
     # Recover unfinished queue jobs if any
-    unfinished = services["queue_manager"].load_persisted_queue()
-    if unfinished:
-        window.status_bar.showMessage(f"Loaded {len(unfinished)} pending queue downloads from database.")
+    services["queue_manager"].load_persisted_queue()
 
     sys.exit(app.exec())
 
