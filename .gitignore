@@ -1,0 +1,59 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Environment Variables & Secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+tokens/
+
+# Build & Packaging Output
+build/
+dist/
+*.egg-info/
+*.spec.bak
+
+# Unit Test & Coverage Caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Logs & Local Databases
+*.log
+logs/
+*.sqlite
+*.db
+
+# Temporary, Cache, and User Download files
+*.tmp
+*.temp
+scratch/
+downloads/
+cache/
+temp/
+
+# IDE & OS Metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

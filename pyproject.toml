@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "all-downloader"
+version = "1.0.0"
+description = "Advanced public media downloader and desktop media manager"
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+authors = [
+    {name = "All Downloader Team"}
+]
+dependencies = [
+    "PySide6>=6.6.0",
+    "yt-dlp>=2024.0.0",
+    "SQLAlchemy>=2.0.0",
+    "platformdirs>=4.0.0",
+    "pydantic>=2.0.0",
+    "loguru>=0.7.0",
+    "requests>=2.31.0",
+    "keyring>=24.0.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-qt>=4.4.0",
+    "pyinstaller>=6.4.0"
+]
+
+[project.scripts]
+all-downloader = "all_downloader.app.main:main"
+
+[tool.pytest.ini_options]
+testpaths = ["all_downloader/tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+addopts = "-v --tb=short"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["all_downloader*"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.12"
+pythonPlatform = "Windows"
+typeCheckingMode = "basic"
+extraPaths = [
+    "."
+]
+
